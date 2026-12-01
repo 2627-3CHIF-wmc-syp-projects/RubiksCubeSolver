@@ -59,6 +59,38 @@
     .compare .us { color: var(--yellow); font-weight: 700; }
     .yes { color: var(--green); } .no { color: #555; }
 
+    .journey { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin-top: 40px; }
+    .jstep {
+      flex: 1 1 0; min-width: 0; background: #1c1f26; border-radius: 16px; padding: 22px 14px;
+      border-bottom: 6px solid var(--c); font-size: 0.6em; line-height: 1.35;
+    }
+    .jstep .icon { font-size: 2em; margin-bottom: 10px; }
+    .jstep p { margin: 0; color: #c9ccd1; }
+    .jstep b { color: #fff; }
+    .jarrow { align-self: center; font-size: 1.1em; color: #666; }
+    .gibberish { font-family: "Consolas", monospace; color: var(--yellow); font-size: 1em; letter-spacing: -0.05em; white-space: nowrap; }
+    .hero { display: flex; align-items: center; gap: 24px; margin: 20px auto 0; width: 85%; padding: 18px 24px; border-top: none; border-left: 8px solid var(--c); }
+    .hero .icon { font-size: 2.4em; margin: 0; }
+    .hero h3 { font-size: 1.1em; margin-bottom: 6px; }
+    .hero p { font-size: 0.8em; }
+
+    .demo { display: flex; align-items: center; justify-content: center; gap: 60px; margin-top: 10px; }
+    .demo-left { text-align: left; width: 380px; }
+    .seq span {
+      font-family: "Consolas", monospace; font-size: 1.8em; margin-right: 18px;
+      color: #555; transition: color .2s, transform .2s; display: inline-block;
+    }
+    .seq span.on { color: var(--yellow); transform: scale(1.25); }
+    .explain { font-size: 1.1em; font-weight: 700; color: #fff; min-height: 2.6em; margin-top: 4px; }
+    .scene { width: 360px; height: 360px; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
+    .cube3d { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-28deg) rotateY(-38deg); }
+    .cubie { position: absolute; transform-style: preserve-3d; }
+    .face {
+      position: absolute; width: 66px; height: 66px; left: -33px; top: -33px;
+      background: #0b0b0b; border: 3px solid #0b0b0b; border-radius: 9px; box-sizing: border-box;
+      backface-visibility: hidden;
+    }
+
     .big { font-size: 2.4em; font-weight: 800; line-height: 1.1; }
   </style>
 </head>
@@ -90,21 +122,29 @@
 
     <!-- 3 Problem -->
     <section>
-      <h2>Das Problem ist nicht der Würfel.<br><span class="accent">Es ist, wie man ihn lernt.</span></h2>
-      <div class="cards">
-        <div class="card fragment" style="--c:var(--red)">
-          <div class="icon">⏩</div><h3>Videos</h3><p>zu schnell, kaum nachvollziehbar</p>
+      <h2>Stell dir vor, du willst es <span class="accent">heute</span> lernen …</h2>
+      <div class="journey">
+        <div class="jstep fragment" style="--c:var(--blue)">
+          <div class="icon">🔍</div>
+          <p>Du googelst<br><b>„Zauberwürfel lösen“</b></p>
         </div>
-        <div class="card fragment" style="--c:var(--orange)">
-          <div class="icon">📄</div><h3>Anleitungen</h3><p>unübersichtlich und abstrakt</p>
+        <div class="jarrow fragment">→</div>
+        <div class="jstep fragment" style="--c:var(--orange)">
+          <div class="icon">▶️</div>
+          <p>Im Video drehen die Hände<br><b>schneller als du schaust</b></p>
         </div>
-        <div class="card fragment" style="--c:var(--blue)">
-          <div class="icon">❓</div><h3>Notation</h3><p><code>R U R'</code> sagt Anfängern nichts</p>
+        <div class="jarrow fragment">→</div>
+        <div class="jstep fragment" style="--c:var(--red)">
+          <div class="icon">📄</div>
+          <p>Die Anleitung sagt:<br><span class="gibberish">F R U R' U' F'</span></p>
         </div>
-        <div class="card fragment" style="--c:var(--green)">
-          <div class="icon">🧩</div><h3>Festgefahren</h3><p>keine Hilfe für den eigenen Würfel</p>
+        <div class="jarrow fragment">→</div>
+        <div class="jstep fragment" style="--c:#555">
+          <div class="icon">🗄️</div>
+          <p>Der Würfel landet<br><b>in der Schublade</b></p>
         </div>
       </div>
+      <p class="fragment" style="margin-top:40px;">Das Problem ist nicht der Würfel.<br><span class="accent">Es ist, wie man ihn lernt.</span></p>
       <aside class="notes">
         Das liegt nicht daran, dass er zu schwer ist. Es liegt daran, wie man ihn heute lernt.
         Videos sind zu schnell, Anleitungen sind unübersichtlich, und Notationen wie R U R' sagen
@@ -112,58 +152,7 @@
       </aside>
     </section>
 
-    <!-- 4 Lösung -->
-    <section>
-      <h2>Unsere Lösung</h2>
-      <div class="cards">
-        <div class="card" style="--c:var(--yellow)">
-          <div class="icon">🎯</div><h3>Eigenen Würfel lösen</h3>
-          <p>Zustand eingeben, Lösung Schritt für Schritt erhalten</p>
-        </div>
-        <div class="card" style="--c:var(--green)">
-          <div class="icon">📚</div><h3>Selbst lernen</h3>
-          <p>Start mit der Anfängermethode, später CFOP oder Roux</p>
-        </div>
-        <div class="card" style="--c:var(--blue)">
-          <div class="icon">🧊</div><h3>Interaktives 3D-Modell</h3>
-          <p>Jeder Algorithmus als Animation</p>
-        </div>
-      </div>
-      <aside class="notes">
-        Genau hier setzt unsere Rubik's Cube Lern-App an. Man gibt den aktuellen Zustand des eigenen
-        Würfels ein, und die App zeigt die Lösung Schritt für Schritt. Wer selbst lernen will, beginnt
-        mit der Anfängermethode und steigt später auf CFOP oder Roux um.
-      </aside>
-    </section>
-
-    <!-- 5 Formel wird Bewegung -->
-    <section>
-      <div class="notation">R U R' U'</div>
-      <p class="fragment" style="font-size:1.6em; margin-top:40px;">↓</p>
-      <h2 class="fragment">Aus einer kryptischen Formel<br>wird eine <span class="accent">Bewegung</span>.</h2>
-      <aside class="notes">
-        Ein interaktives 3D-Modell spielt jeden Algorithmus als Animation ab, so wird aus einer
-        kryptischen Formel eine Bewegung, die man sofort versteht.
-      </aside>
-    </section>
-
-    <!-- 6 Dranbleiben -->
-    <section>
-      <h2>Lernen allein reicht nicht.<br><span class="accent">Man muss dranbleiben.</span></h2>
-      <div class="cards">
-        <div class="card" style="--c:var(--red)"><div class="icon">⏱️</div><h3>Timer</h3><p>jede Lösung messen</p></div>
-        <div class="card" style="--c:var(--yellow)"><div class="icon">🏆</div><h3>Highscores</h3><p>persönliche Bestzeiten</p></div>
-        <div class="card" style="--c:var(--blue)"><div class="icon">⚔️</div><h3>Battles</h3><p>gegen Freunde antreten</p></div>
-      </div>
-      <p class="fragment muted" style="margin-top:36px;">Aus einer einmaligen Lernerfahrung wird ein Hobby.</p>
-      <aside class="notes">
-        Lernen allein reicht aber nicht, man muss auch dranbleiben. Deshalb gibt es einen Timer,
-        persönliche Highscores und Battles gegen Freunde. Aus einer einmaligen Lernerfahrung wird so
-        ein Hobby, zu dem man immer wieder zurückkommt.
-      </aside>
-    </section>
-
-    <!-- 7 USP -->
+    <!-- 4 Vergleich -->
     <section>
       <h2>Lösen. Lernen. Trainieren.<br><span class="accent">In einer App.</span></h2>
       <table class="compare">
@@ -184,6 +173,68 @@
         Was uns von anderen Angeboten unterscheidet: Wir verbinden Lösen, Lernen und Trainieren in
         einer einzigen App. Andere Apps decken meist nur einen dieser Bereiche ab, wir begleiten den
         Nutzer vom ersten gelösten Layer bis zur ersten Zeit unter einer Minute.
+      </aside>
+    </section>
+
+    <!-- 5 Lösung -->
+    <section>
+      <h2>Unsere Lösung</h2>
+      <div class="card hero" style="--c:var(--blue)">
+        <div class="icon">🧊</div>
+        <div>
+          <h3>Ein 3D-Würfel, der dir jeden Dreh vormacht</h3>
+          <p>Du schaust zu und machst es mit deinem echten Würfel nach.</p>
+        </div>
+      </div>
+      <div class="cards" style="margin-top:20px">
+        <div class="card fragment" style="--c:var(--yellow); padding:20px 22px">
+          <div class="icon">🎯</div><h3>„Hilf mir bei <i>meinem</i> Würfel“</h3>
+          <p>Farben deines Würfels eintippen, und die App zeigt dir Dreh für Dreh, wie du ihn löst.</p>
+        </div>
+        <div class="card fragment" style="--c:var(--green); padding:20px 22px">
+          <div class="icon">📚</div><h3>„Ich will’s selbst können“</h3>
+          <p>Mit einer einfachen Methode starten, später auf schnelle Profi-Methoden umsteigen.</p>
+        </div>
+      </div>
+      <aside class="notes">
+        Genau hier setzt unsere Rubik's Cube Lern-App an. Man gibt den aktuellen Zustand des eigenen
+        Würfels ein, und die App zeigt die Lösung Schritt für Schritt. Wer selbst lernen will, beginnt
+        mit der Anfängermethode und steigt später auf CFOP oder Roux um.
+      </aside>
+    </section>
+
+    <!-- 6 Formel wird Bewegung (Live-Demo) -->
+    <section>
+      <h2>So sieht das aus</h2>
+      <div class="demo">
+        <div class="demo-left">
+          <p class="muted small">Eine Anleitung sagt:</p>
+          <div class="seq" id="seq"><span>R</span><span>U</span><span>R'</span><span>U'</span></div>
+          <p class="small muted" style="margin-top:28px">Das heißt gerade:</p>
+          <p class="explain" id="explain">&nbsp;</p>
+        </div>
+        <div class="scene"><div class="cube3d" id="cube3d"></div></div>
+      </div>
+      <p class="small" style="margin-top:10px">Statt Buchstaben zu entziffern, <span class="accent">siehst du jeden Dreh.</span></p>
+      <aside class="notes">
+        Ein interaktives 3D-Modell spielt jeden Algorithmus als Animation ab, so wird aus einer
+        kryptischen Formel eine Bewegung, die man sofort versteht.
+      </aside>
+    </section>
+
+    <!-- 7 Dranbleiben -->
+    <section>
+      <h2>Lernen allein reicht nicht.<br><span class="accent">Man muss dranbleiben.</span></h2>
+      <div class="cards">
+        <div class="card" style="--c:var(--red)"><div class="icon">⏱️</div><h3>Timer</h3><p>jede Lösung messen</p></div>
+        <div class="card" style="--c:var(--yellow)"><div class="icon">🏆</div><h3>Highscores</h3><p>persönliche Bestzeiten</p></div>
+        <div class="card" style="--c:var(--blue)"><div class="icon">⚔️</div><h3>Battles</h3><p>gegen Freunde antreten</p></div>
+      </div>
+      <p class="fragment muted" style="margin-top:36px;">Aus einer einmaligen Lernerfahrung wird ein Hobby.</p>
+      <aside class="notes">
+        Lernen allein reicht aber nicht, man muss auch dranbleiben. Deshalb gibt es einen Timer,
+        persönliche Highscores und Battles gegen Freunde. Aus einer einmaligen Lernerfahrung wird so
+        ein Hobby, zu dem man immer wieder zurückkommt.
       </aside>
     </section>
 
@@ -232,6 +283,72 @@
     transition: 'slide',
     plugins: [RevealNotes]
   });
+</script>
+<script>
+// Kleiner 3D-Würfel, der R U R' U' in Endlosschleife vorführt
+(function () {
+  const root = document.getElementById('cube3d');
+  if (!root) return;
+  const S = 70; // Abstand der Steinchen
+  const COL = { px: '#e63946', nx: '#f4a261', ny: '#f5f5f5', py: '#ffd60a', pz: '#2a9d8f', nz: '#3a86ff' };
+  const FACES = [ // [Name, Normale, CSS-Transform der Fläche]
+    ['px', [1,0,0],  'rotateY(90deg) translateZ(33px)'],
+    ['nx', [-1,0,0], 'rotateY(-90deg) translateZ(33px)'],
+    ['py', [0,1,0],  'rotateX(-90deg) translateZ(33px)'],
+    ['ny', [0,-1,0], 'rotateX(90deg) translateZ(33px)'],
+    ['pz', [0,0,1],  'translateZ(33px)'],
+    ['nz', [0,0,-1], 'rotateY(180deg) translateZ(33px)'],
+  ];
+  const cubies = [];
+  for (let x=-1;x<=1;x++) for (let y=-1;y<=1;y++) for (let z=-1;z<=1;z++) {
+    const el = document.createElement('div'); el.className = 'cubie';
+    const p = [x,y,z];
+    FACES.forEach(([n, nrm, t]) => {
+      const f = document.createElement('div'); f.className = 'face'; f.style.transform = t;
+      if (nrm[0] && nrm[0]===x || nrm[1] && nrm[1]===y || nrm[2] && nrm[2]===z) f.style.background = COL[n];
+      el.appendChild(f);
+    });
+    root.appendChild(el);
+    cubies.push({ el, p, m: [1,0,0, 0,1,0, 0,0,1] });
+  }
+  const mul = (a,b) => { const r=[]; for(let i=0;i<3;i++) for(let j=0;j<3;j++) r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]; return r; };
+  const rot = (axis, deg) => { const t=deg*Math.PI/180, c=Math.round(Math.cos(t)), s=Math.round(Math.sin(t));
+    return axis==='x' ? [1,0,0, 0,c,-s, 0,s,c] : [c,0,s, 0,1,0, -s,0,c]; };
+  const base = (cb) => { const m=cb.m;
+    return `translate3d(${cb.p[0]*S}px,${cb.p[1]*S}px,${cb.p[2]*S}px) matrix3d(${m[0]},${m[3]},${m[6]},0,${m[1]},${m[4]},${m[7]},0,${m[2]},${m[5]},${m[8]},0,0,0,0,1)`; };
+  cubies.forEach(cb => cb.el.style.transform = base(cb));
+
+  // CSS: y zeigt nach unten. R = rotateX(+90) auf x=1, U = rotateY(-90) auf y=-1
+  const MOVES = [
+    { n: "R",  axis: 'x', layer: c => c.p[0]===1,  deg: 90,  txt: 'Rechte Seite nach oben drehen' },
+    { n: "U",  axis: 'y', layer: c => c.p[1]===-1, deg: -90, txt: 'Obere Reihe nach links drehen' },
+    { n: "R'", axis: 'x', layer: c => c.p[0]===1,  deg: -90, txt: 'Rechte Seite nach unten drehen' },
+    { n: "U'", axis: 'y', layer: c => c.p[1]===-1, deg: 90,  txt: 'Obere Reihe nach rechts drehen' },
+  ];
+  const seq = document.querySelectorAll('#seq span');
+  const explain = document.getElementById('explain');
+  let i = 0;
+  function next() {
+    const mv = MOVES[i % 4];
+    seq.forEach((s,k) => s.classList.toggle('on', k === i % 4));
+    explain.textContent = mv.txt;
+    const layer = cubies.filter(mv.layer);
+    const fn = mv.axis==='x' ? 'rotateX' : 'rotateY';
+    const t0 = performance.now(), D = 650;
+    (function frame(now) {
+      let k = Math.min(1, (now - t0) / D); k = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+      layer.forEach(cb => cb.el.style.transform = `${fn}(${mv.deg*k}deg) ` + base(cb));
+      if (k < 1) return requestAnimationFrame(frame);
+      const R = rot(mv.axis, mv.deg);
+      layer.forEach(cb => {
+        cb.p = [0,1,2].map(r => Math.round(R[r*3]*cb.p[0]+R[r*3+1]*cb.p[1]+R[r*3+2]*cb.p[2]));
+        cb.m = mul(R, cb.m); cb.el.style.transform = base(cb);
+      });
+      i++; setTimeout(next, i % 4 === 0 ? 1400 : 550);
+    })(t0);
+  }
+  setTimeout(next, 800);
+})();
 </script>
 </body>
 </html>
