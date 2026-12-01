@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik's Cube Lern-App – Pitch</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+  <style>
+    :root {
+      --red: #e63946; --orange: #f4a261; --yellow: #ffd60a;
+      --green: #2a9d8f; --blue: #3a86ff; --white: #f1f1f1;
+      --r-background-color: #111318;
+      --r-heading-font: "Segoe UI", system-ui, sans-serif;
+      --r-main-font: "Segoe UI", system-ui, sans-serif;
+      --r-heading-text-transform: none;
+      --r-heading-color: #fff;
+      --r-main-font-size: 36px;
+    }
+    .reveal h1, .reveal h2 { font-weight: 700; letter-spacing: -0.02em; }
+    .accent { color: var(--yellow); }
+    .muted { color: #9aa0a6; }
+    .small { font-size: 0.7em; }
+
+    /* Mini-Würfel auf der Titelfolie */
+    .cube {
+      display: grid; grid-template-columns: repeat(3, 60px); gap: 6px;
+      margin: 0 auto 40px; width: max-content;
+      padding: 8px; background: #000; border-radius: 12px;
+    }
+    .cube span { width: 60px; height: 60px; border-radius: 8px; }
+
+    /* Karten */
+    .cards { display: flex; gap: 24px; justify-content: center; margin-top: 30px; }
+    .card {
+      flex: 1; background: #1c1f26; border-radius: 16px; padding: 28px 24px;
+      text-align: left; border-top: 6px solid var(--c, var(--blue));
+    }
+    .card h3 { margin: 0 0 12px; font-size: 1.05em; color: #fff; text-transform: none; }
+    .card p { margin: 0; font-size: 0.7em; color: #c9ccd1; line-height: 1.4; }
+    .card .icon { font-size: 1.6em; margin-bottom: 10px; }
+
+    .notation {
+      font-family: "Consolas", monospace; font-size: 2.2em; color: var(--yellow);
+      background: #1c1f26; display: inline-block; padding: 10px 40px; border-radius: 14px;
+    }
+
+    .flow { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 40px; }
+    .flow .step {
+      background: #1c1f26; border-radius: 14px; padding: 18px 26px; font-size: 0.8em;
+      border-bottom: 5px solid var(--c);
+    }
+    .flow .arrow { font-size: 1.4em; color: #666; }
+
+    .compare { width: 90%; margin: 20px auto 0; font-size: 0.62em; border-collapse: collapse; }
+    .compare th, .compare td { padding: 10px 16px; border-bottom: 1px solid #2c2f36; text-align: center; }
+    .compare th:first-child, .compare td:first-child { text-align: left; }
+    .compare .us { color: var(--yellow); font-weight: 700; }
+    .yes { color: var(--green); } .no { color: #555; }
+
+    .big { font-size: 2.4em; font-weight: 800; line-height: 1.1; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1 Titel -->
+    <section>
+      <div class="cube">
+        <span style="background:var(--red)"></span><span style="background:var(--yellow)"></span><span style="background:var(--blue)"></span>
+        <span style="background:var(--green)"></span><span style="background:var(--white)"></span><span style="background:var(--orange)"></span>
+        <span style="background:var(--blue)"></span><span style="background:var(--red)"></span><span style="background:var(--yellow)"></span>
+      </div>
+      <h1>Rubik's Cube <span class="accent">Lern-App</span></h1>
+      <p class="muted">Vom ersten Layer bis unter eine Minute</p>
+    </section>
+
+    <!-- 2 Hook -->
+    <section>
+      <p class="big">Fast jeder hatte ihn<br>schon in der Hand.</p>
+      <p class="big fragment muted">Fast jeder hat ihn<br>wieder weggelegt.</p>
+      <aside class="notes">
+        Fast jeder hatte schon einmal einen Zauberwürfel in der Hand. Und fast jeder hat ihn irgendwann
+        frustriert zur Seite gelegt. Der Rubik's Cube ist eines der bekanntesten Spielzeuge der Welt,
+        trotzdem können ihn die wenigsten lösen.
+      </aside>
+    </section>
+
+    <!-- 3 Problem -->
+    <section>
+      <h2>Das Problem ist nicht der Würfel.<br><span class="accent">Es ist, wie man ihn lernt.</span></h2>
+      <div class="cards">
+        <div class="card fragment" style="--c:var(--red)">
+          <div class="icon">⏩</div><h3>Videos</h3><p>zu schnell, kaum nachvollziehbar</p>
+        </div>
+        <div class="card fragment" style="--c:var(--orange)">
+          <div class="icon">📄</div><h3>Anleitungen</h3><p>unübersichtlich und abstrakt</p>
+        </div>
+        <div class="card fragment" style="--c:var(--blue)">
+          <div class="icon">❓</div><h3>Notation</h3><p><code>R U R'</code> sagt Anfängern nichts</p>
+        </div>
+        <div class="card fragment" style="--c:var(--green)">
+          <div class="icon">🧩</div><h3>Festgefahren</h3><p>keine Hilfe für den eigenen Würfel</p>
+        </div>
+      </div>
+      <aside class="notes">
+        Das liegt nicht daran, dass er zu schwer ist. Es liegt daran, wie man ihn heute lernt.
+        Videos sind zu schnell, Anleitungen sind unübersichtlich, und Notationen wie R U R' sagen
+        Anfängern zunächst gar nichts. Wer einmal festhängt, findet kaum Hilfe für genau seinen Würfel.
+      </aside>
+    </section>
+
+    <!-- 4 Lösung -->
+    <section>
+      <h2>Unsere Lösung</h2>
+      <div class="cards">
+        <div class="card" style="--c:var(--yellow)">
+          <div class="icon">🎯</div><h3>Eigenen Würfel lösen</h3>
+          <p>Zustand eingeben, Lösung Schritt für Schritt erhalten</p>
+        </div>
+        <div class="card" style="--c:var(--green)">
+          <div class="icon">📚</div><h3>Selbst lernen</h3>
+          <p>Start mit der Anfängermethode, später CFOP oder Roux</p>
+        </div>
+        <div class="card" style="--c:var(--blue)">
+          <div class="icon">🧊</div><h3>Interaktives 3D-Modell</h3>
+          <p>Jeder Algorithmus als Animation</p>
+        </div>
+      </div>
+      <aside class="notes">
+        Genau hier setzt unsere Rubik's Cube Lern-App an. Man gibt den aktuellen Zustand des eigenen
+        Würfels ein, und die App zeigt die Lösung Schritt für Schritt. Wer selbst lernen will, beginnt
+        mit der Anfängermethode und steigt später auf CFOP oder Roux um.
+      </aside>
+    </section>
+
+    <!-- 5 Formel wird Bewegung -->
+    <section>
+      <div class="notation">R U R' U'</div>
+      <p class="fragment" style="font-size:1.6em; margin-top:40px;">↓</p>
+      <h2 class="fragment">Aus einer kryptischen Formel<br>wird eine <span class="accent">Bewegung</span>.</h2>
+      <aside class="notes">
+        Ein interaktives 3D-Modell spielt jeden Algorithmus als Animation ab, so wird aus einer
+        kryptischen Formel eine Bewegung, die man sofort versteht.
+      </aside>
+    </section>
+
+    <!-- 6 Dranbleiben -->
+    <section>
+      <h2>Lernen allein reicht nicht.<br><span class="accent">Man muss dranbleiben.</span></h2>
+      <div class="cards">
+        <div class="card" style="--c:var(--red)"><div class="icon">⏱️</div><h3>Timer</h3><p>jede Lösung messen</p></div>
+        <div class="card" style="--c:var(--yellow)"><div class="icon">🏆</div><h3>Highscores</h3><p>persönliche Bestzeiten</p></div>
+        <div class="card" style="--c:var(--blue)"><div class="icon">⚔️</div><h3>Battles</h3><p>gegen Freunde antreten</p></div>
+      </div>
+      <p class="fragment muted" style="margin-top:36px;">Aus einer einmaligen Lernerfahrung wird ein Hobby.</p>
+      <aside class="notes">
+        Lernen allein reicht aber nicht, man muss auch dranbleiben. Deshalb gibt es einen Timer,
+        persönliche Highscores und Battles gegen Freunde. Aus einer einmaligen Lernerfahrung wird so
+        ein Hobby, zu dem man immer wieder zurückkommt.
+      </aside>
+    </section>
+
+    <!-- 7 USP -->
+    <section>
+      <h2>Lösen. Lernen. Trainieren.<br><span class="accent">In einer App.</span></h2>
+      <table class="compare">
+        <tr><th></th><th>Lösen</th><th>Lernen</th><th>Trainieren</th><th>Battles</th></tr>
+        <tr><td>CubeSolver AR <span class="muted small">(Solver)</span></td><td class="yes">✔</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>Cube Guide <span class="muted small">(Lern-App)</span></td><td class="no">–</td><td class="yes">✔</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>CubeTime <span class="muted small">(Timer)</span></td><td class="no">–</td><td class="no">–</td><td class="yes">✔</td><td class="no">–</td></tr>
+        <tr class="fragment"><td class="us">Unsere App</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+      </table>
+      <div class="flow fragment">
+        <div class="step" style="--c:var(--green)">erster gelöster Layer</div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c:var(--blue)">ganzer Würfel</div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c:var(--yellow)">unter 1 Minute</div>
+      </div>
+      <aside class="notes">
+        Was uns von anderen Angeboten unterscheidet: Wir verbinden Lösen, Lernen und Trainieren in
+        einer einzigen App. Andere Apps decken meist nur einen dieser Bereiche ab, wir begleiten den
+        Nutzer vom ersten gelösten Layer bis zur ersten Zeit unter einer Minute.
+      </aside>
+    </section>
+
+    <!-- 8 Finanzierung -->
+    <section>
+      <h2>Finanzierung</h2>
+      <div class="cards">
+        <div class="card" style="--c:var(--green)">
+          <div class="icon">🛒</div><h3>Jetzt: Affiliate-Links</h3>
+          <p>Wer besser wird, will einen besseren Würfel. Wir empfehlen passende Modelle.</p>
+        </div>
+        <div class="card fragment" style="--c:var(--orange)">
+          <div class="icon">⭐</div><h3>Später: Premium</h3>
+          <p>z. B. fortgeschrittene Algorithmen-Trainings</p>
+        </div>
+      </div>
+      <aside class="notes">
+        Finanzieren wollen wir die App zunächst über Affiliate-Links für passende Würfel, denn wer
+        besser wird, möchte früher oder später einen besseren Würfel kaufen. Später sind
+        Premium-Inhalte wie fortgeschrittene Algorithmen-Trainings denkbar.
+      </aside>
+    </section>
+
+    <!-- 9 Schluss -->
+    <section>
+      <div class="cube" style="grid-template-columns:repeat(3,40px)">
+        <span style="background:var(--yellow);width:40px;height:40px"></span><span style="background:var(--yellow);width:40px;height:40px"></span><span style="background:var(--yellow);width:40px;height:40px"></span>
+        <span style="background:var(--yellow);width:40px;height:40px"></span><span style="background:var(--yellow);width:40px;height:40px"></span><span style="background:var(--yellow);width:40px;height:40px"></span>
+        <span style="background:var(--yellow);width:40px;height:40px"></span><span style="background:var(--yellow);width:40px;height:40px"></span><span style="background:var(--yellow);width:40px;height:40px"></span>
+      </div>
+      <h2>Danke!</h2>
+      <p class="muted">Fragen?</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    // Folien-Nummer in der URL nur auf echten Webseiten (GitHub Pages, lokaler Server).
+    // In Vorschau-Fenstern (z. B. Datei-Vorschau in der App) bricht das sonst ab Folie 2.
+    hash: location.protocol === 'http:' || location.protocol === 'https:',
+    slideNumber: 'c/t',
+    transition: 'slide',
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
