@@ -115,9 +115,9 @@ Meilenstein M1 ist abgeschlossen. Bis Juni 2027 folgen drei große Meilensteine:
 | Milestone (verifiable result) | Date | Responsible | Effort (h) |
 | --- | --- | --- | --- |
 | M1: Projektauftrag, Repository-Struktur ✅ | 01.12.2026 | Valentin E., Fabian B., Matheo K., Richard P. | 3–4 h |
-| M2: Planung & Website-Design – Website-Struktur, Layout und grundlegendes Design sind festgelegt, Mockups liegen im Ordner `docs`, das Angular-Grundgerüst läuft | 15.01.2027 | [Name] | [ca. 15 h] |
-| M3: Kern der Website – interaktives 3D-Modell mit Orbit Controls, drehbaren Ebenen und Farb-Editor (Squares Coloring), Solver mit 3D-Animation (Goals 1 und 2 erfüllt) | 12.03.2027 | [Name] | [ca. 40 h] |
-| M4: Lern- und Extrafunktionen – Lernbereich mit Anfängermethode, CFOP, Roux und Methodenvergleich (Goal 3), Timer (Goal 4), Benutzerkonten mit Freunden und Highscores (Goal 5), Affiliate-Links (Goal 6), falls beschlossen Battles zwischen Freunden (Goal 7); Tests, Dokumentation und Präsentation | 29.06.2027 | [Name] | [ca. 60 h] |
+| M2: Planung & Website-Design – Website-Struktur, Layout und grundlegendes Design sind festgelegt, Mockups liegen im Ordner `docs`, das Angular-Grundgerüst läuft | 29.06.2027 | Valentin E., Fabian B., Matheo K., Richard P. | [ca. 15 h] |
+| M3: Kern der Website – interaktives 3D-Modell mit Orbit Controls, drehbaren Ebenen und Farb-Editor (Squares Coloring), Solver mit 3D-Animation (Goals 1 und 2 erfüllt) | 29.06.2027 | Valentin E., Fabian B., Matheo K., Richard P. | [ca. 30 h] |
+| M4: Lern- und Extrafunktionen – Lernbereich mit Anfängermethode, CFOP, Roux und Methodenvergleich (Goal 3), Timer (Goal 4), Benutzerkonten mit Freunden und Highscores (Goal 5), Affiliate-Links (Goal 6), falls beschlossen Battles zwischen Freunden (Goal 7); Tests, Dokumentation und Präsentation | 29.06.2027 | Valentin E., Fabian B., Matheo K., Richard P. | [ca. 20 h] |
 
 Innerhalb von M4 gilt die Reihenfolge: Lernbereich (Anfängermethode, CFOP, Roux), Timer, Konten mit Freunden und Highscores, Affiliate-Links, zuletzt Battles. Weitere Würfel (Goal 8) werden nur umgesetzt, wenn nach M4 noch Zeit bleibt, oder als Erweiterung nach Juni 2027.
 
