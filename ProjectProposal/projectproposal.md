@@ -34,7 +34,7 @@ Die bestehenden Angebote decken also jeweils nur einen Teilbereich ab. Wer den W
 
 | Stakeholder | intern / extern | Interest |
 | --- | --- | --- |
-| Betreuungslehrkraft ([Name]) | intern | Freigabe des Projektantrags, Begleitung und Abnahme der Meilensteine, Bewertung |
+| Betreuungslehrkraft (Birgit Schröder) | intern | Freigabe des Projektantrags, Begleitung und Abnahme der Meilensteine, Bewertung |
 | Projektteam | intern | Erfolgreiche Umsetzung des Projekts, Einhaltung der Vorgaben und Vertiefung der Web-Entwicklungskompetenzen |
 | Schüler und Einsteiger | extern | Einfaches, frustfreies Erlernen des Zauberwürfels durch visuelle Unterstützung |
 | Hobby- und Speedcuber | extern | Messung von Bestzeiten, Highscores, Erlernen fortgeschrittener Methoden |
